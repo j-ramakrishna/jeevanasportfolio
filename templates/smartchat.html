@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .chat-container {
+            height: 550px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+            background: linear-gradient(180deg, #fef8fc 0%, #f5f0f9 100%);
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            max-width: 80%;
+            word-wrap: break-word;
+            line-height: 1.5;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+            border-bottom-right-radius: 4px;
+        }
+
+        .assistant-message {
+            background: white;
+            color: #333;
+            border: 1px solid #e5d9f2;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 14px;
+            border-radius: 8px;
+            border: 2px solid #d5c8e8;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #a78bfa;
+        }
+
+        .send-btn {
+            padding: 14px 28px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .send-btn:hover {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        .clear-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background: white;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .clear-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #888;
+            padding: 60px 20px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+
+        <h1>
+            <span>🤖</span> Smart Chatbot
+        </h1>
+        <p class="subtitle">
+            A pattern-matching chatbot that remembers your name and responds naturally! Try saying "hello", "my name
+            is...", or ask for a joke!
+        </p>
+
+        <!-- Clear chat button -->
+        <form method="POST" action="{{ url_for('smart_chat') }}" style="display: inline;">
+            <input type="hidden" name="clear" value="true">
+            <button type="submit" class="clear-btn">🗑️ Clear Chat</button>
+        </form>
+
+        <!-- Chat history display -->
+        <div class="chat-container" id="chat-box">
+            {% if chat_history %}
+            {% for msg in chat_history %}
+            {% if msg.role == 'user' %}
+            <div class="message user-message">
+                {{ msg.content }}
+            </div>
+            {% elif msg.role == 'assistant' %}
+            <div class="message assistant-message">
+                {{ msg.content }}
+            </div>
+            {% endif %}
+            {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                👋 Start a conversation!<br>
+                Try: "Hello", "My name is...", "Tell me a joke", or "What can you do?"
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Message input form -->
+        <form method="POST" action="{{ url_for('smart_chat') }}" class="chat-form">
+            <input type="text" name="message" class="chat-input" placeholder="Type your message..." required
+                autofocus />
+            <button type="submit" class="send-btn">Send ✨</button>
+        </form>
+    </div>
+
+    <script>
+        // Auto-scroll to bottom of chat
+        const chatBox = document.getElementById('chat-box');
+        chatBox.scrollTop = chatBox.scrollHeight;
+    </script>
+</body>
+
+</html>

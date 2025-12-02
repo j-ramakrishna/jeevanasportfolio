@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Player</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .page-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .playlist {
+            margin-top: 20px;
+        }
+
+        .video-card {
+            margin-bottom: 30px;
+            padding: 14px;
+            background: #f7f9fc;
+            border-radius: 8px;
+            border: 1px solid #e4e9f5;
+        }
+
+        .video-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <!-- back to home -->
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+
+        <h1>Video Player</h1>
+        <p>All MP4 files from your downloads folder.</p>
+
+        <div class="playlist">
+            {# Loop through all videos from app.py #}
+            {% for video in playlist %}
+            <div class="video-card">
+                <!-- Video title -->
+                <div class="video-title">{{ video.title }}</div>
+                <!-- HTML5 video player -->
+                <video controls>
+                    <source src="{{ url_for('static', filename=video.file) }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            {% else %}
+            <div>No videos found. Download some MP4s first!</div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+
+</html>

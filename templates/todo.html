@@ -1,0 +1,182 @@
+<!-- todo.html: template for the Todo List page -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <button type="button" onclick="history.back()">← Back</button>
+    <meta charset="UTF-8" />
+    <!-- makes the page responsive on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* super basic styling just so it doesn't look broken */
+
+        body {
+            font-family: Arial, sans-serif;
+            /* default font */
+            margin: 20px;
+            /* space around the page */
+            background-color: #f8f8ff;
+            /* light background color */
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        /* container for the whole todo app content */
+        .todo-container {
+            max-width: 600px;
+            /* keep it from stretching too wide */
+            margin: 0 auto;
+            /* center it horizontally */
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            /* soft corners */
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* the form where I add new tasks */
+        .todo-form {
+            display: flex;
+            /* put input and button on one line */
+            gap: 10px;
+            /* space between them */
+            margin-bottom: 20px;
+        }
+
+        .todo-form input[type="text"] {
+            flex: 1;
+            /* input takes up all remaining space */
+            padding: 8px;
+            font-size: 1rem;
+        }
+
+        .todo-form button {
+            padding: 8px 16px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* list of tasks */
+        .todo-list {
+            list-style: none;
+            /* remove default bullets */
+            padding: 0;
+            margin: 0;
+        }
+
+        .todo-item {
+            display: flex;
+            /* checkbox + text on one line */
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            /* light divider between items */
+        }
+
+        .todo-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            /* space between checkbox and text */
+        }
+
+        /* how a completed task could look if we style it */
+        .todo-text.completed {
+            text-decoration: line-through;
+            /* strike-through effect */
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="todo-container">
+        <!-- page title -->
+        <h1>Todo List</h1>
+
+        <!-- 
+            FORM TO ADD A NEW TASK
+            - method="POST" because we’re sending data to the server
+            - action uses url_for('todo') so it posts back to the same route
+        -->
+        <form class="todo-form" method="POST" action="{{ url_for('todo') }}">
+            <!-- 
+                text input where the user types the task
+                name="task" MUST match request.form.get('task') in app.py
+            -->
+            <input type="text" name="task" placeholder="Type a new task and press Add" required />
+
+            <!-- submit button that triggers the POST request -->
+            <button type="submit">Add</button>
+        </form>
+
+        <!-- 
+            LIST OF EXISTING TASKS
+            - 'todos' comes from render_template('todo.html', todos=todos)
+            - each item in 'todos' is a dict: {'task': ..., 'completed': ...}
+        -->
+        <ul class="todo-list">
+            {#
+            Jinja for-loop:
+            - loops through each todo in the todos list
+            - 'loop.index' (1-based) could be used for numbering if we want
+            #}
+            {% for todo in todos %}
+            <li class="todo-item">
+                <div class="todo-left">
+                    <!-- 
+                            checkbox for marking as done (front-end only for now)
+                            - we use 'checked' attribute if todo.completed is True
+                            - later you could hook this to a route to actually update
+                        -->
+                    <input type="checkbox" {% if todo.completed %}checked{% endif %}
+                        onclick="this.nextElementSibling.classList.toggle('completed')" />
+
+                    <!-- 
+                            span that shows the task text
+                            - we conditionally add the 'completed' class
+                              based on todo.completed
+                        -->
+                    <span class="todo-text {% if todo.completed %}completed{% endif %}">
+                        {{ todo.task }}
+                    </span>
+                </div>
+
+                <!-- 
+                        placeholder for future actions:
+                        - e.g. delete button or edit button
+                        - right now just a comment so I remember
+                    -->
+                <!--
+                    <div class="todo-actions">
+                        <a href="#">Edit</a>
+                        <a href="#">Delete</a>
+                    </div>
+                    -->
+            </li>
+            {% else %}
+            <!-- 
+                    OPTIONAL:
+                    This 'else' runs if the list is empty,
+                    so the user sees a friendly message.
+                -->
+            <li>No tasks yet — add your first one above!</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- 
+        Tiny inline JS:
+        - right now we only use the onclick directly on the checkbox above
+        - later, you can move that into a proper script here if you want
+    -->
+</body>
+
+</html>

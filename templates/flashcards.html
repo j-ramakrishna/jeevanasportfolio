@@ -1,0 +1,177 @@
+<!-- flashcards.html: template for the Flashcards project -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <button type="button" onclick="history.back()">← Back</button>
+
+    <meta charset="UTF-8" />
+    <!-- Make page responsive on mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flashcards</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- you can delete this <style> block if you use your own style.css -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf5ff;
+            margin: 20px;
+        }
+
+        .page-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            margin: 0 0 20px 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .flashcard-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .flashcard-form label {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .flashcard-form input[type="text"],
+        .flashcard-form textarea {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .flashcard-form textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        .flashcard-form button {
+            align-self: flex-start;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            border: none;
+            background-color: #ff8ad4;
+            color: white;
+            cursor: pointer;
+        }
+
+        .flashcard-form button:hover {
+            background-color: #ff6fbf;
+        }
+
+        .flashcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .flashcard {
+            background-color: #fff7ff;
+            border-radius: 8px;
+            padding: 12px 14px;
+            border: 1px solid #f1d6ff;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .flashcard-term {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .flashcard-definition {
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .empty-state {
+            color: #777;
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <!-- Page Title -->
+        <h1>Flashcards</h1>
+        <p class="subtitle">
+            Add terms and definitions below, then see them listed to study.
+        </p>
+
+        <!-- ADD FLASHCARD FORM -->
+        <!-- This posts data to your /flashcards route -->
+        <form class="flashcard-form" method="POST" action="{{ url_for('flashcards') }}">
+            <!-- Term field (front of card) -->
+            <div>
+                <label for="term">Term (front of card)</label>
+                <!-- name="term" must match request.form.get("term") in app.py -->
+                <input type="text" id="term" name="term" placeholder="e.g. What is a variable?" required />
+            </div>
+
+            <!-- Definition field (back of card) -->
+            <div>
+                <label for="definition">Definition (back of card)</label>
+                <!-- name="definition" must match request.form.get("definition") -->
+                <textarea id="definition" name="definition"
+                    placeholder="e.g. A named storage location for data in a program." required></textarea>
+            </div>
+
+            <!-- Submit button to add the new card -->
+            <button type="submit">Add Flashcard</button>
+        </form>
+
+        <!-- LIST OF FLASHCARDS -->
+        <!-- 'flashcards' comes from: render_template('flashcards.html', flashcards=flashcard_sets) -->
+        {% if flashcards %}
+        <div class="flashcards-grid">
+            {# Loop through each card in the list #}
+            {% for card in flashcards %}
+            <div class="flashcard">
+                <!-- Card front: term -->
+                <div class="flashcard-term">
+                    {{ card.term }}
+                </div>
+                <!-- Card back: definition -->
+                <div class="flashcard-definition">
+                    {{ card.definition }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Shown if there are no flashcards yet -->
+        <p class="empty-state">
+            No flashcards yet. Add your first one using the form above.
+        </p>
+        {% endif %}
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- you can replace this with your global CSS if you want -->
+    <style>
+        .page-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            margin: 0 0 20px 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 8px 10px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            border: none;
+            background-color: #4c9fff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3486e6;
+        }
+
+        .qr-wrapper {
+            margin-top: 16px;
+        }
+
+        .qr-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <!-- Back button that always returns to home route -->
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+
+        <h1>QR Code Generator</h1>
+        <p class="subtitle">
+            Type any text or URL below and generate a QR code.
+        </p>
+
+        <!--
+            FORM: sends user input to /qr
+            - method="POST" -> we are sending data to the server
+            - action="{{ url_for('qr_generator') }}" -> submit to the qr_generator route
+        -->
+        <form method="POST" action="{{ url_for('qr_generator') }}">
+            <!--
+                Text input for data to encode
+                name="data" MUST match request.form.get('data') in app.py
+            -->
+            <input type="text" name="data" placeholder="Enter text or a link, e.g. https://google.com" required />
+
+            <!-- Button that triggers the POST request and QR generation -->
+            <button type="submit">Generate QR Code</button>
+        </form>
+
+        <!--
+            Display the QR code only if qr_image is not None
+            - qr_image is a base64 string created in app.py
+        -->
+        {% if qr_image %}
+        <div class="qr-wrapper">
+            <p>Your QR code:</p>
+            <!--
+                    We embed the QR image directly in the src attribute using base64
+                    "data:image/png;base64,{{ qr_image }}" is the standard format
+                -->
+            <img src="data:image/png;base64,{{ qr_image }}" alt="Generated QR code" />
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

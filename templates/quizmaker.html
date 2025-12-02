@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Maker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .page-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            margin: 0 0 20px 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* form where you would ADD questions (future feature) */
+        .builder-box {
+            border: 1px dashed #c5c9ff;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            background: #f8f9ff;
+        }
+
+        .builder-box small {
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        /* quiz questions display */
+        .question-list {
+            margin-top: 10px;
+        }
+
+        .question-item {
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 0.95rem;
+        }
+
+        .submit-btn {
+            margin-top: 12px;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            border: none;
+            background-color: #edb0e3;
+            color: white;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #89a8e6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <!-- Back to home -->
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+
+        <h1>Quiz Maker</h1>
+        <p class="subtitle">
+            Answer the questions below. Later we can upgrade this to let you build your own quiz.
+        </p>
+
+        <!--
+            QUIZ TAKING FORM
+            - method="POST": when you submit answers, they go to the same /quizmaker route
+            - action="{{ url_for('quiz_maker') }}": links to the quiz_maker function in app.py
+        -->
+        <form method="POST" action="{{ url_for('quiz_maker') }}">
+            <div class="question-list">
+                {# 'questions' is passed from app.py as a list of dicts #}
+                {% for q in questions %}
+                <div class="question-item">
+                    <!-- Show the question text -->
+                    <div class="question-text">
+                        {{ loop.index }}. {{ q.question }}
+                    </div>
+
+                    <!--
+                            Input where the user types their answer.
+                            name="answer_{{ loop.index0 }}" gives each question a unique field name
+                            e.g. answer_0, answer_1, ...
+                            You can later read them in app.py with request.form.get('answer_0'), etc.
+                        -->
+                    <input type="text" class="answer-input" name="answer_{{ loop.index0 }}"
+                        placeholder="Type your answer here" />
+
+                    <!--
+                            For now, we can optionally show the correct answer as a hint.
+                            You can comment this out later if you want it hidden.
+                        -->
+                    <small>Correct answer (for now): {{ q.answer }}</small>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Submit button for the whole quiz -->
+            <button type="submit" class="submit-btn">Submit Quiz (not graded yet)</button>
+        </form>
+
+        <!-- FORM TO ADD NEW QUESTIONS -->
+        <form method="POST" action="{{ url_for('quiz_maker') }}" class="builder-box">
+            <p><strong>Add a new question</strong></p>
+
+            <label for="new_question">Question</label>
+            <input type="text" id="new_question" name="new_question" placeholder="e.g. What is 3 * 5?" required />
+
+            <label for="new_answer">Answer</label>
+            <input type="text" id="new_answer" name="new_answer" placeholder="e.g. 15" required />
+
+            <button type="submit" class="submit-btn">Add Question</button>
+        </form>
+
+    </div>
+</body>
+
+</html>

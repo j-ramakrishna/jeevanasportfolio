@@ -1,0 +1,666 @@
+:root {
+    --text-color: #000000;
+    --header-color: #E365C1;
+    --text-color-2: #724E91;
+    --text-color-3: #724E91;
+    --link-color: #300854;
+    --aestheticpink: #F2D7EE;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Caladea', serif;
+    background: linear-gradient(180deg, rgba(254, 243, 248, 0.75) 0%, rgba(232, 223, 245, 0.75) 100%),
+        url('/static/images/lotusriver.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #4a2c3e;
+}
+
+/* Global back button */
+.back-link {
+    display: inline-block;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: #4a2c3e;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* HEADER + BANNER */
+
+.header-nav {
+    margin: 0;
+
+}
+
+.title-banner {
+    background: linear-gradient(180deg, rgba(254, 243, 248, 0.75) 0%, rgba(232, 223, 245, 0.75) 100%),
+        url('/static/images/lotusriver.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 1360;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    /* ADD THIS */
+}
+
+.stickerforheader {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    top: 1px;
+    right: 0px;
+    background-image: url('/static/images/lilypads.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.9;
+
+}
+
+.stickerforheader {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    top: 1px;
+    right: 0px;
+    background-image: url('/static/images/lilypads.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.9;
+}
+
+.stickerforheader2 {
+    position: absolute;
+    width: 600px;
+    height: 300px;
+    top: -150px;
+    left: 500px;
+    background-image: url('/static/images/lilypads.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.9;
+    transform: scaleX(-1);
+}
+
+.stickerforheader3 {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: -50px;
+    left: 600px;
+    background-image: url('/static/images/riverwithoutlotus-removebg-preview.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 1;
+    transform: scaleX(-1);
+}
+
+.lilypad {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    top: 1px;
+    right: 0px;
+    background-image: url('/static/images/lilypads.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.9;
+}
+
+.lotus {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    top: 300px;
+    right: 0px;
+    background-image: url('/static/images/riverwithoutlotus-removebg-preview.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.9;
+}
+
+
+
+.river {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    top: 0%;
+    right: 100px;
+    background-image: url('/static/images/riverpng.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.9;
+    transform: scaleX(-1);
+}
+
+.lotus2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    top: 300px;
+    right: 300px;
+    background-image: url('/static/images/8be5062f86d6dcd3a2cae0128819c807.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    transform: scaleX(-1);
+}
+
+.portfolio-title {
+    margin: 0;
+    line-height: 1.1;
+
+}
+
+.portfolio-title .name {
+    display: block;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #2f4930;
+}
+
+.portfolio-title .subtitle {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #2f4930;
+}
+
+
+.project-card-link {
+    position: relative;
+    z-index: 10;
+    /* bring link above other stuff */
+    display: block;
+    /* makes the whole card clickable */
+}
+
+.river-left-decoration2 {
+    position: absolute;
+    width: 650px;
+    height: 620px;
+    right: 900px;
+    /* Position it off the left edge */
+    top: 600px;
+    background-image: url('/static/images/riverwithoutlotus-removebg-preview.png');
+    /* or whatever image */
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0;
+    z-index: 0;
+
+
+}
+
+.righty {
+    display: flex;
+    gap: 10px;
+    margin-right: 50px;
+}
+
+.righty a {
+    color: var(--text-color-2);
+    font-size: 18px;
+    padding: 10px 20px;
+    background-color: #ff9800;
+    border-radius: 25px;
+    font-weight: bold;
+    text-decoration: none;
+
+}
+
+.righty a:hover {
+    color: var(--link-color);
+    transition: 0.3s;
+}
+
+.main-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 40px;
+    gap: 60px;
+    align-items: flex-start;
+    position: relative;
+    /* ← This line makes stickers anchor to this container */
+}
+
+/* STICKERS (scroll with page, not fixed) */
+.sticker-lily {
+    position: absolute;
+    width: 120px;
+    /* ADD */
+    height: 120px;
+    /* ADD */
+    top: 100px;
+    /* ADD - distance from top of main-container */
+    right: 15%;
+    /* ADD - distance from right edge */
+    background-image: url('/static/images/lilyflowers.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    animation: float 3s ease-in-out infinite;
+    /* ADD - makes it float gently */
+}
+
+
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+/* LEFT: Projects sidebar */
+
+.projects-sidebar {
+    flex: 1;
+    max-width: 550px;
+}
+
+.intro-card {
+    background: #ffffff;
+    border-radius: 35px;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 2px solid #f5c9df;
+    position: relative;
+}
+
+
+.corner-flower {
+    position: absolute;
+    top: -10px;
+    /* slightly overlaps the top edge */
+    right: -190px;
+    /* slightly overlaps the right edge */
+    width: 300px;
+    height: 300px;
+    background-image: url('/static/images/koifish.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.corner-flower2 {
+    position: absolute;
+    top: 300px;
+    /* slightly overlaps the top edge */
+    right: 500px;
+    /* slightly overlaps the right edge */
+    width: 300px;
+    height: 300px;
+    background-image: url('/static/images/koifish.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 10;
+    transform: scaleX(-1);
+}
+
+
+
+.intro-card h2 {
+    font-size: 1.8rem;
+    margin-top: 0;
+    color: #831c53;
+}
+
+.intro-card p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+/* Difficulty sections */
+
+.difficulty-section {
+    margin-bottom: 35px;
+}
+
+.difficulty-toggle {
+    width: 100%;
+    background: #ffffff;
+    border: 2px solid #f5c9df;
+    border-radius: 35px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: all 0.2s;
+    font-family: 'Caladea', serif;
+}
+
+.difficulty-toggle:hover {
+    background: #fef3f8;
+    transform: translateY(-2px);
+}
+
+.difficulty-label {
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: white;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.difficulty-label.easy {
+    background: #4caf50;
+}
+
+.difficulty-label.medium {
+    background: #ff9800;
+}
+
+.difficulty-label.hard {
+    background: #f44336;
+}
+
+.toggle-icon {
+    transition: transform 0.3s;
+    font-size: 1.2rem;
+}
+
+/* Collapsible project lists */
+
+.project-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.project-list.active {
+    max-height: 600px;
+    margin-top: 15px;
+}
+
+/* Project cards */
+
+.project-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.project-card {
+    background: #ffffff;
+    border: 2px solid #f5c9df;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 12px;
+    transition: all 0.25s;
+    cursor: pointer;
+}
+
+.project-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 6px 16px rgba(131, 28, 83, 0.2);
+    border-color: #e9b6d4;
+}
+
+.project-card.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.project-card.disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.project-emoji {
+    font-size: 2.8rem;
+    flex-shrink: 0;
+}
+
+.project-card h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.3rem;
+    color: #831c53;
+}
+
+.project-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #6b4a5a;
+}
+
+/* RIGHT: Garden animation */
+
+
+
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1024px) {
+    .portfolio-title .name {
+        font-size: 2.8rem;
+    }
+
+    .portfolio-title .subtitle {
+        font-size: 1.3rem;
+    }
+
+    .righty a {
+        font-size: 16px;
+        padding: 8px 16px;
+    }
+}
+
+@media (max-width: 968px) {
+    .main-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .projects-sidebar {
+        max-width: 100%;
+    }
+
+    .garden-animation {
+        min-height: 450px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .title-banner {
+        flex-direction: row;
+        padding: 20px 30px;
+    }
+
+    .portfolio-title .name {
+        font-size: 2.5rem;
+    }
+
+    .portfolio-title .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .righty a span {
+        display: none;
+    }
+
+    .righty a {
+        font-size: 24px;
+        padding: 10px;
+        min-width: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-title .name {
+        font-size: 2rem;
+    }
+
+    .portfolio-title .subtitle {
+        font-size: 1rem;
+    }
+
+    .main-container {
+        padding: 0 20px;
+    }
+}
+
+/* GITHUB PROJECTS SECTION (properly aligned) */
+
+.github-projects-section {
+    display: flex;
+    max-width: 1400px;
+    margin: 80px auto 60px auto;
+    padding: 0 60px;
+    gap: 60px;
+    align-items: flex-start;
+    position: relative;
+}
+
+
+.github-dropdown-box {
+    background: #ffffff;
+    border-radius: 35px;
+    padding: 35px;
+    margin-left: auto;
+    /* Pushes it to the right */
+    max-width: 550px;
+    width: 100%;
+    border: 2px solid #f5c9df;
+    box-shadow: 0 4px 12px rgba(131, 28, 83, 0.12);
+    position: relative;
+    z-index: 100;
+}
+
+.github-dropdown-box h2 {
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #831c53;
+}
+
+.github-dropdown-box>p {
+    font-size: 1.05rem;
+    color: #6b4a5a;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.github-label {
+    background: #24292e;
+    /* GitHub dark color */
+    color: white;
+}
+
+.footer-note {
+    background: linear-gradient(135deg, #fef3f8, #f5e8f5);
+    border: 2px solid #f5c9df;
+    border-radius: 25px;
+    padding: 20px 30px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.footer-note p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #831c53;
+    font-style: italic;
+}
+
+.footer-note {
+    background: linear-gradient(135deg, #fef3f8, #f5e8f5);
+    border: 2px solid #f5c9df;
+    border-radius: 0%;
+    padding: 20px 30px;
+    margin-top: 100px;
+
+    text-align: center;
+}
+
+.footer-note p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #831c53;
+    font-style: italic;
+}
+
+\/* TWO-COLUMN LAYOUT FIX */ .main-container {
+    display: flex;
+    flex-direction: row;
+    /* Force horizontal layout */
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 40px;
+    gap: 60px;
+    align-items: flex-start;
+    position: relative;
+}
+
+/* LEFT COLUMN: Projects sidebar */
+.projects-sidebar {
+    flex: 1;
+    max-width: 550px;
+}
+
+/* RIGHT COLUMN: Fav + AI */
+.right-sidebar {
+    flex: 1;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Make sure the github-dropdown-box doesn't push right */
+.right-sidebar .github-dropdown-box {
+    margin-left: 0;
+    margin-right: 0;
+}

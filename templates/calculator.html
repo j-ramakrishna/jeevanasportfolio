@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- This is the text that shows in the browser tab -->
+    <title>Calculator - My Portfolio</title>
+
+    <!-- Load Bootstrap CSS from a CDN so we can use its utility classes
+         (container, d-flex, btn, etc.) without writing everything by hand -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* Overall page styling */
+        body {
+            /* Use modern system fonts so it looks native on Windows / Mac */
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+            /* Background gradient: starts at the top (“circle at top”) and
+               fades from light cream (#f6f5f3) to pink (#e9b6d4) */
+            background: radial-gradient(circle at top, #f6f5f3, #e9b6d4);
+        }
+
+        /* Wrapper around the whole calculator card */
+        .calc-wrapper {
+            width: 420px;
+            /* Fixed width so it looks like a device */
+            max-width: 90vw;
+            /* But don’t overflow on very small screens */
+        }
+
+        /* Grid that holds all the buttons (the keypad) */
+        .calculator {
+            display: grid;
+            /* Turn this into a CSS grid container */
+            grid-template-columns: repeat(4, 1fr);
+            /* 4 equal‑width columns (1fr = 1 fraction) */
+            gap: 14px;
+            /* Space between buttons (rows + columns) */
+        }
+
+        /* Dark “screen” area at the top that shows expression and result */
+        .calc-display {
+            grid-column: 1 / -1;
+            /* Span from first to last column of the grid */
+            background: #e9b6d4;
+            /* Pink background for the screen */
+            color: #f6f5f3;
+            /* Light text color for contrast */
+            border-radius: 16px;
+            /* Rounded corners */
+            padding: 18px 20px;
+            /* Space inside the screen */
+            text-align: right;
+            /* Numbers align to the right like a real calculator */
+            margin-bottom: 8px;
+            /* Tiny gap under the screen */
+        }
+
+        /* Big main number on the display (result) */
+        .calc-display-main {
+            font-size: 2.2rem;
+            /* Bigger text size for the main number */
+            font-weight: 600;
+            /* Semi‑bold weight */
+            word-wrap: break-word;
+            /* Wrap if it gets too long instead of overflowing */
+        }
+
+        /* Smaller line that shows the current expression being typed */
+        .calc-display-sub {
+            font-size: 1rem;
+            /* Normal-ish text size */
+            color: #FC5A8D;
+            /* Brighter pink to differentiate from result */
+        }
+
+        /* Base class shared by all calculator buttons */
+        .btn-calc {
+            border-radius: 999px;
+            /* Very large radius → pill / circle shape */
+            height: 64px;
+            /* Fixed height so all buttons are same size */
+            font-size: 1.2rem;
+            /* Slightly larger text on buttons */
+            font-weight: 500;
+            /* Medium-bold buttons */
+        }
+
+        /* Make the “0” button take up 2 grid columns */
+        .btn-zero {
+            grid-column: span 2;
+            /* Stretch over two cells horizontally */
+        }
+
+        /* “Function” buttons: C, √, % (light pink) */
+        .btn-func {
+            background-color: #e9b6d4;
+            /* Same pink as the screen, but looks like chips */
+            border: none;
+            /* Remove default button border */
+        }
+
+        /* Operator buttons: ÷, ×, −, +, = (pink with white text) */
+        .btn-op {
+            background-color: #e9b6d4;
+            color: white;
+            border: none;
+        }
+
+        /* Number buttons: 0–9 and “.” (dark navy) */
+        .btn-num {
+            background-color: #111827;
+            /* Very dark blue/black */
+            color: white;
+            border: none;
+        }
+
+        .btn
+    </style>
+</head>
+
+<body class="bg-transparent">
+    <!-- Full-height flex container:
+         - min-vh-100: min height = 100% of viewport height
+         - d-flex flex-column: stack children vertically
+         - justify-content-center: center vertically
+         - align-items-center: center horizontally -->
+    <div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center">
+
+        <!-- Back button that takes you to the site home (“/”) -->
+        <a href="/" class="btn btn-calc btn-op mb-4 align-self-start">
+            ← Back to Home
+        </a>
+
+        <!-- Card around the calculator:
+             - card: Bootstrap card style
+             - shadow-lg: big shadow
+             - border-0: no border
+             - p-3 / p-md-4: padding (more on medium+ screens) -->
+        <div class="calc-wrapper card shadow-lg border-0 p-3 p-md-4">
+            <h4 class="mb-3 fw-semibold text-center">Calculator</h4>
+
+            <!-- Display area (screen) -->
+            <div class="calc-display mb-3">
+                <!-- Top, smaller line: current expression.
+                     Jinja logic:
+                     - If expression is not empty, show it
+                     - Else show a non‑breaking space (&nbsp;) so the line keeps its height
+                     - | safe tells Jinja to not escape the HTML inside -->
+                <div class="calc-display-sub">
+                    {{ expression if expression else "&nbsp;" | safe }}
+                </div>
+
+                <!-- Big main line: result. If result is empty, show 0 -->
+                <div class="calc-display-main">
+                    {{ result if result else "0" }}
+                </div>
+            </div>
+
+            <!-- Calculator form.
+                 method="POST" means clicking a button sends a POST request back to /calculator -->
+            <form method="POST">
+                <!-- Hidden input that stores the current expression string.
+                     Your Flask route reads this, adds the next button press, and sends it back. -->
+                <input type="hidden" name="expression" value="{{ expression }}">
+
+                <!-- Keypad grid -->
+                <div class="calculator">
+                    <!-- Row 1: Clear, sqrt, %, divide -->
+                    <!-- name="button" means Flask can read which button was pressed via request.form["button"] -->
+                    <button name="button" value="C" class="btn btn-calc btn-func">C</button>
+
+                    <!-- Note: the extra ')' in class was a typo; removed here -->
+                    <!-- value="sqrt(" will append the text "sqrt(" to the expression -->
+                    <button name="button" value="sqrt(" class="btn btn-calc btn-func">√</button>
+
+                    <!-- Percent button just appends '%' to the expression;
+                         you can decide in Python how to interpret it -->
+                    <button name="button" value="%" class="btn btn-calc btn-func">%</button>
+
+                    <!-- Divide operator -->
+                    <button name="button" value="/" class="btn btn-calc btn-op">÷</button>
+
+                    <!-- Row 2: 7 8 9 × -->
+                    <button name="button" value="7" class="btn btn-calc btn-num">7</button>
+                    <button name="button" value="8" class="btn btn-calc btn-num">8</button>
+                    <button name="button" value="9" class="btn btn-calc btn-num">9</button>
+                    <button name="button" value="*" class="btn btn-calc btn-op">×</button>
+
+                    <!-- Row 3: 4 5 6 − -->
+                    <button name="button" value="4" class="btn btn-calc btn-num">4</button>
+                    <button name="button" value="5" class="btn btn-calc btn-num">5</button>
+                    <button name="button" value="6" class="btn btn-calc btn-num">6</button>
+                    <button name="button" value="-" class="btn btn-calc btn-op">−</button>
+
+                    <!-- Row 4: 1 2 3 + -->
+                    <button name="button" value="1" class="btn btn-calc btn-num">1</button>
+                    <button name="button" value="2" class="btn btn-calc btn-num">2</button>
+                    <button name="button" value="3" class="btn btn-calc btn-num">3</button>
+                    <button name="button" value="+" class="btn btn-calc btn-op">+</button>
+
+                    <!-- Row 5: 0 (wide), dot, equals -->
+                    <!-- btn-zero makes 0 span two columns -->
+                    <button name="button" value="0" class="btn btn-calc btn-num btn-zero">0</button>
+                    <button name="button" value="." class="btn btn-calc btn-num">.</button>
+                    <button name="button" value="=" class="btn btn-calc btn-op">=</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

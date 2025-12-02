@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Player</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .page-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .playlist {
+            margin-top: 20px;
+        }
+
+        .song-card {
+            margin-bottom: 24px;
+            padding: 14px;
+            background: #f7f6fa;
+            border-radius: 8px;
+            border: 1px solid #e9e4f5;
+        }
+
+        .song-title {
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <!-- back button to your home route -->
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+
+        <h1>Music Player</h1>
+        <p>
+            All music files must be in your static</code> directory to play them!
+        </p>
+        <div class="playlist">
+            {# Loop over all songs sent from app.py #}
+            {% for song in playlist %}
+            <div class="song-card">
+                <!-- Song title text -->
+                <div class="song-title">{{ song.title }}</div>
+                <!-- HTML5 audio player, points to /static/filename for playback -->
+                <audio controls>
+                    <source src="{{ url_for('static', filename=song.file) }}" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            {% else %}
+            <div>No songs found. Check your app.py and static/ folder.</div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+
+</html>

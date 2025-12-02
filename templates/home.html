@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Jeevana's Portfolio</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <nav class="header-nav">
+        <div class="title-banner">
+            <div class="lefty">
+                <h1 class="portfolio-title">
+                    <span class="name">Jeevana's Portfolio</span>
+                    <span class="subtitle">Welcome to my page!</span>
+                </h1>
+            </div>
+
+            <div class="righty">
+                <a href="https://github.com/j-ramakrishna" target="_blank">
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/jeevana-ramakrishna/" target="_blank">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+
+            <div class="stickerforheader"></div>
+            <div class="stickerforheader2"></div>
+            <div class="stickerforheader3"></div>
+        </div>
+    </nav>
+
+    <!-- MAIN: Two-column layout -->
+    <main class="main-container">
+        <!-- Background decorations -->
+        <div class="sticker-lily"></div>
+        <div class="lilypad"></div>
+        <div class="lotus"></div>
+        <div class="lotus2"></div>
+        <div class="river"></div>
+        <div class="moreflower"></div>
+        <div class="river-left-decoration2"></div>
+
+        <!-- LEFT COLUMN: All Projects -->
+        <section class="projects-sidebar">
+            <!-- Intro card -->
+            <div class="intro-card">
+                <h2>Greetings✨</h2>
+                <p>
+                    My name is Jeevana! This is my current portfolio, just to showcase my winter "one project a day"
+                    challenge. Anyway, I organized them on what the difficulty level should be. This website is
+                    organized pretty simple. I was playing around with the visuals.
+                </p>
+                <div class="corner-flower"></div>
+                <div class="corner-flower2"></div>
+            </div>
+
+            <!-- EASY projects -->
+            <div class="difficulty-section">
+                <button class="difficulty-toggle" onclick="toggleSection('easy')">
+                    <span class="difficulty-label easy">EASY</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div id="easy" class="project-list active">
+                    <a href="/calculator" class="project-card-link">
+                        <div class="project-card">
+                            <span class="project-emoji">🧮</span>
+                            <div>
+                                <h3>Pink Calculator</h3>
+                                <p>Does math. Looks cute.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/qr" class="project-card-link">
+                        <div class="project-card">
+                            <span class="project-emoji">🔳</span>
+                            <div>
+                                <h3>QR Code Generator</h3>
+                                <p>Turn text into QR codes.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/quotegenerator" class="project-card-link">
+                        <div class="project-card">
+                            <span class="project-emoji">💬</span>
+                            <div>
+                                <h3>Random Quote Generator</h3>
+                                <p>Feel inspired with every refresh.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/todo" class="project-card-link">
+                        <div class="project-card">
+                            <span class="project-emoji">📝</span>
+                            <div>
+                                <h3>Todo List</h3>
+                                <p>Keep track of tasks.</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/colorpicker" class="project-card-link">
+                        <div class="project-card">
+                            <span class="project-emoji">🎨</span>
+                            <div>
+                                <h3>Color Picker</h3>
+                                <p>Pick colors and get HEX/RGB/HSL codes.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- MEDIUM projects -->
+            <div class="difficulty-section">
+                <button class="difficulty-toggle" onclick="toggleSection('medium')">
+                    <span class="difficulty-label medium">MEDIUM</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div id="medium" class="project-list">
+                    <a href="/flashcards" class="project-card-link">
+                        <div class="project-card">
+                            <span class="project-emoji">📇</span>
+                            <div>
+                                <h3>Flashcards</h3>
+                                <p>Fast vocab practice.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/timer" class="project-card-link">
+                        <div class="project-card">
+                            <span class="project-emoji">⏱️</span>
+                            <div>
+                                <h3>Timer App</h3>
+                                <p>Set and run countdowns.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/quizmaker" class="project-card-link">
+                        <div class="project-card">
+                            <span class="project-emoji">❓</span>
+                            <div>
+                                <h3>Quiz Maker</h3>
+                                <p>Build and take custom quizzes.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/musicplayer" class="project-card-link">
+                        <div class="project-card">
+                            <span class="project-emoji">🎵</span>
+                            <div>
+                                <h3>Music Player</h3>
+                                <p>Play your favorite tunes.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/videoplayer" class="project-card-link">
+                        <div class="project-card">
+                            <span class="project-emoji">🎬</span>
+                            <div>
+                                <h3>Video Player</h3>
+                                <p>Play all your downloaded MP4s.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- HARD projects -->
+            <div class="difficulty-section">
+                <button class="difficulty-toggle" onclick="toggleSection('hard')">
+                    <span class="difficulty-label hard">HARD</span>
+                    <span class="toggle-icon">▼</span>
+                </button>
+                <div id="hard" class="project-list">
+                    <!-- Empty for now -->
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Fav + AI -->
+        <section class="right-sidebar">
+            <!-- FAV PROJECTS -->
+            <div class="github-dropdown-box">
+                <h2>Fav Projects</h2>
+                <p>Projects that I personally enjoy using</p>
+
+                <div class="difficulty-section">
+                    <button class="difficulty-toggle" onclick="toggleSection('fav')">
+                        <span class="difficulty-label github-label">toggle me</span>
+                        <span class="toggle-icon">▼</span>
+                    </button>
+
+                    <div id="fav" class="project-list active">
+                        <a href="/studyspace" class="project-card-link">
+                            <div class="project-card">
+                                <span class="project-emoji">📚</span>
+                                <div>
+                                    <h3>Study Space</h3>
+                                    <p>Timer, Spotify, and notes in one place.</p>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="/ytdownloader" class="project-card-link">
+                            <div class="project-card">
+                                <span class="project-emoji">📼</span>
+                                <div>
+                                    <h3>YouTube Downloader</h3>
+                                    <p>Download your own videos as MP3s.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI TRIALS -->
+            <div class="github-dropdown-box">
+                <h2>Trials of AI 🐙</h2>
+                <p>Projects trials of me learning AI</p>
+
+                <div class="difficulty-section">
+                    <button class="difficulty-toggle" onclick="toggleSection('ai')">
+                        <span class="difficulty-label github-label">CLICK</span>
+                        <span class="toggle-icon">▼</span>
+                    </button>
+
+                    <div id="ai" class="project-list active">
+                        <a href="/aichat" class="project-card-link">
+                            <div class="project-card">
+                                <span class="project-emoji">🤖</span>
+                                <div>
+                                    <h3>AI Chat</h3>
+                                    <p>trial one not smart!</p>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="/smartchat" class="project-card-link">
+                            <div class="project-card">
+                                <span class="project-emoji">🤖</span>
+                                <div>
+                                    <h3>Smart Chatbot</h3>
+                                    <p>trial two, not llm</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <div class="footer-note">
+        <p>✨ More projects coming soon! Follow my journey on GitHub ✨</p>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const button = section.previousElementSibling;
+            const icon = button.querySelector('.toggle-icon');
+
+            section.classList.toggle('active');
+            icon.textContent = section.classList.contains('active') ? '▲' : '▼';
+        }
+    </script>
+</body>
+
+</html>

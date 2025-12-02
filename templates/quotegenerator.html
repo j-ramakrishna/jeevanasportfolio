@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Quote Generator</title>
+
+
+    <!-- you can move styles to style.css later -->
+    <style>
+        .page-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            margin: 0 0 20px 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .quote-box {
+            margin: 20px 0;
+            padding: 16px 18px;
+            background: #fff0e5;
+            border-radius: 8px;
+            border: 1px solid #ffd2b2;
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .quote-author {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .new-quote-form {
+            margin-top: 16px;
+        }
+
+        .new-quote-form button {
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            border: none;
+            background-color: #ff9b73;
+            color: white;
+            cursor: pointer;
+        }
+
+        .new-quote-form button:hover {
+            background-color: #ff8352;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <!-- Back to home route -->
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+
+        <h1>Random Quote Generator</h1>
+        <p class="subtitle">
+            Refresh your brain with a new quote.
+        </p>
+
+        <!-- QUOTE DISPLAY -->
+        <!-- 'quote' is the dict passed from app.py: quote["text"], quote["author"] -->
+        <div class="quote-box">
+            <div class="quote-text">
+                “{{ quote.text }}”
+            </div>
+            <div class="quote-author">
+                — {{ quote.author }}
+            </div>
+        </div>
+
+        <!-- FORM TO GET A NEW QUOTE -->
+        <!-- Submits back to the same route; server picks another random quote -->
+        <form class="new-quote-form" method="POST" action="{{ url_for('quote_generator') }}">
+            <button type="submit">New Quote</button>
+        </form>
+    </div>
+</body>
+
+</html>
